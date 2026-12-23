@@ -2,7 +2,7 @@
 
 A 6-to-1 filament combiner for multi-material units (MMUs), with a filament switch and a servo-driven cutter built in. It sits between the MMU and the toolhead, so the toolhead needs no cutter.
 
-It is based on the [EMU](https://github.com/DW-Tas/EMU) combiner and the [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter) filament cutter. See [Credits](#credits).
+The cutter is a modified [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter). The combiner was redrawn for this project, inspired by the one in [EMU](https://github.com/DW-Tas/EMU). See [Credits](#credits).
 
 The blade, rotor and gears all turn on an axis tilted by 15°. The blade is meant to cut the filament at an angle, leaving a pointed end that feeds back through the combiner more easily.
 
@@ -70,34 +70,21 @@ Download the repository and open `animation/index.html` in a browser. You can pa
 
 ## Credits
 
-This project combines and modifies two open designs:
+- **Cutter:** modified from [EREC, Enraged Rabbit Encoder Cutter](https://github.com/kevinakasam/ERCF_Filament_Cutter) by [KevinAkaSam](https://github.com/kevinakasam), [BioKeks](https://github.com/BioCookieYT) and contributors, licensed under GPL-3.0. EREC in turn credits [Filametrix](https://github.com/sorted01/Filametrix) by sorted01 for the original cutter idea.
+- **Combiner:** redrawn for this project, inspired by the 8-to-1 combiner with sensor from [EMU](https://github.com/DW-Tas/EMU) by DW-Tas, igiannakas and contributors. No EMU files are included.
+- **Macro:** written for [Happy Hare](https://github.com/moggieuk/Happy-Hare) by moggieuk.
 
-| Original | Authors | Used for | Licence |
-|---|---|---|---|
-| [EMU](https://github.com/DW-Tas/EMU), 8-to-1 combiner with sensor | DW-Tas, igiannakas and contributors | Combiner | CC BY-NC-SA 4.0 |
-| [EREC, Enraged Rabbit Encoder Cutter](https://github.com/kevinakasam/ERCF_Filament_Cutter) | [KevinAkaSam](https://github.com/kevinakasam), [BioKeks](https://github.com/BioCookieYT) and contributors | Cutter | GPL-3.0 |
+**Changes from EREC (2026):**
 
-EREC in turn credits [Filametrix](https://github.com/sorted01/Filametrix) by sorted01 for the original cutter idea. The macro is written for [Happy Hare](https://github.com/moggieuk/Happy-Hare) by moggieuk.
-
-**Changes made in this project (2026):**
-
-- Combiner redesigned with 6 inputs instead of 8
-- Filament sensor changed to a D2F-L microswitch pressed by a magnet
-- Cutter moved from the ERCF selector to the combiner, with the blade, rotor and gears on an axis tilted by 15°
+- Cutter moved from the ERCF selector to a combiner with 6 inputs
+- Blade, rotor and gears on an axis tilted by 15°
+- Filament switch built in, using a D2F-L microswitch pressed by a magnet
 - New frame with a wall plate, fixed cutting guide, rotor fork and servo cradle
 
-This is an independent project. It is not an official part of EMU, EREC or Happy Hare, and is not endorsed by their authors.
+This is an independent project. It is not an official part of EREC, EMU or Happy Hare, and is not endorsed by their authors.
 
 ## Licence
 
-The two originals use different licences, so each part keeps the licence of the design it comes from:
+[GNU General Public License v3.0](LICENSE), the same licence as EREC.
 
-| Files | Licence |
-|---|---|
-| `stl/combiner.stl` | [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) |
-| `stl/frame.stl`, `stl/rotor.stl`, `stl/servo_gear.stl`, `config/` | [GPL-3.0](LICENSES/GPL-3.0.txt) |
-| Documentation, images, video and animation | [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) |
-
-The combiner may not be used commercially, so the complete unit may not be sold without permission from the EMU authors.
-
-The servo and switch shown in the animation and exploded view are third-party reference models. They are not included as printable parts and are not covered by these licences.
+The servo and switch shown in the animation and exploded view are third-party reference models. They are not included as printable parts and are not covered by this licence.
