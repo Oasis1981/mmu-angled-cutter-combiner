@@ -6,11 +6,13 @@ This order comes from the CAD model and has not been confirmed on a real build. 
 
 ## 1. Prepare the printed parts
 
-1. Press the four servo inserts [16] into the frame [2] from below.
-2. Press the two remaining inserts into the back of the combiner [1].
+1. Press the four brass servo inserts [16] into the frame [2] from below.
+2. Press the two remaining inserts [16] into the back of the combiner [1].
 3. Fit the ECAS fittings into the six inputs and the rotor outlet.
 
 ## 2. Fit the rotor
+
+![Exploded view](../images/exploded-rotor.png)
 
 1. Slide the rotor [3] into the open side of the fork, along its tilted plane. Keep it slightly low, then lift it about 0.4 mm to line up the pivot hole.
 2. Place one washer [12] above the rotor and one below it, between the rotor and the fork.
@@ -18,6 +20,8 @@ This order comes from the CAD model and has not been confirmed on a real build. 
 4. Add the last washer and the lock nut [13] from below. Tighten only until the play is gone: **the rotor must still turn freely.**
 
 ## 3. Fit the switch, magnet and combiner
+
+![Exploded view](../images/exploded-combiner.png)
 
 1. Fix the switch [9] to the combiner with two M2 self-tapping screws.
 2. Put the magnet [10] in its slot. A small shelf on the frame holds it in once the parts are joined, so support it until then.
@@ -30,6 +34,8 @@ This order comes from the CAD model and has not been confirmed on a real build. 
 Fix the plate to the wall or panel now, before fitting the servo. The combiner screws are on the back and can't be reached afterwards.
 
 ## 5. Fit the servo and gear
+
+![Exploded view](../images/exploded-servo.png)
 
 1. Insert the servo [5] from below, along its tilted axis.
 2. Fix it from below with four M3×10 screws [14] and washers [15].

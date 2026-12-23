@@ -1,8 +1,18 @@
 # Bill of materials
 
-![Exploded view](../images/exploded.png)
+The numbers in the tables match the exploded views below.
 
-The numbers match the exploded view. Some repeated parts are hidden behind others in the picture.
+### Combiner and switch
+
+![Exploded view of the combiner and switch](../images/exploded-combiner.png)
+
+### Rotor and blade
+
+![Exploded view of the rotor and blade](../images/exploded-rotor.png)
+
+### Servo and gear
+
+![Exploded view of the servo and gear](../images/exploded-servo.png)
 
 ## Printed parts
 
@@ -28,13 +38,13 @@ The numbers match the exploded view. Some repeated parts are hidden behind other
 | 13 | M3 lock nut | 1 | Rotor pivot |
 | 14 | M3×10 screw | 4 | Servo |
 | 15 | M3 washer, 0.5 mm, max. Ø6 mm | 4 | Servo |
-| 16 | M3 heat-set insert, for a Ø4.6 mm hole | 6 | 4 for the servo, 2 for the combiner |
+| 16 | M3 heat-set insert (threaded brass insert), for a Ø4.6 mm hole | 6 | 4 for the servo, 2 for the combiner |
 | 17 | M3×12 screw | 2 | Joins combiner and frame |
 | 18 | M2×12 screw | 4 | Servo gear to horn |
 | 19 | M2 washer | 4 | Servo gear to horn |
 | 20 | M2 nut | 4 | Servo gear to horn |
 
-Not shown in the exploded view:
+Not shown in the exploded views:
 
 | Part | Qty | Used for |
 |---|---|---|

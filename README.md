@@ -16,7 +16,7 @@ The blade, rotor and gears all turn on an axis tilted by 15°. The blade is mean
 
 | | |
 |---|---|
-| [Bill of materials](docs/BOM.md) | Printed parts, hardware and exploded view |
+| [Bill of materials](docs/BOM.md) | Printed parts, hardware and exploded views |
 | [Printing](docs/PRINTING.md) | Orientation and what to check in the slicer |
 | [Assembly](docs/ASSEMBLY.md) | Step-by-step build |
 | [Wiring and setup](docs/SETUP.md) | Servo, switch, Happy Hare macro and calibration |
@@ -87,4 +87,4 @@ This is an independent project. It is not an official part of EREC, EMU or Happy
 
 [GNU General Public License v3.0](LICENSE), the same licence as EREC.
 
-The servo and switch shown in the animation and exploded view are third-party reference models. They are not included as printable parts and are not covered by this licence.
+The servo and switch shown in the animation and exploded views are third-party reference models. They are not included as printable parts and are not covered by this licence.
