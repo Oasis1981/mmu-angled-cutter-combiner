@@ -20,6 +20,7 @@ Ref,Part,Qty,Notes
 20,M2 nut,4,Gear to horn
 -,M2 self-tapping screw,2,Switch; length to suit
 -,ECAS04 push-fit fitting,7,6 inputs and 1 on the rotor
+-,EMU PSF sensor (optional),1,Goes after the cutter
 -,PTFE tube 4 mm OD,as needed,
 -,Screw for 4.5 mm hole,4,Wall plate
 -,Servo power supply,1,Rated for the servo's stall current

@@ -37,6 +37,14 @@ The blade, rotor and gears all turn on an axis tilted by 15°. The filament is c
 |---|---|
 | ![Cut view](images/cut.jpg) | ![Outside view](images/outside.jpg) |
 
+## Where it goes in the filament path
+
+```text
+MMU lanes → combiner + switch → cutter → PSF sensor → extruder and hotend
+```
+
+If you use EMU's [Proportional Sync Feedback (PSF) sensor](<https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor>), fit it **after the cutter**, between the rotor outlet and the toolhead.
+
 ## Firmware requirements
 
 The cutter macro needs **[Klipper](https://github.com/Klipper3d/klipper) (or Kalico) and [Happy Hare](https://github.com/moggieuk/Happy-Hare) v3**, the MMU software that drives the lanes and calls the macro. It will not work on its own.

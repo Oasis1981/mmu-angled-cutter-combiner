@@ -44,7 +44,18 @@ Fix the plate to the wall or panel now, before fitting the servo. The combiner s
 5. Turn the rotor to its closed position, with its outlet in line with the combiner. Fit the horn on the servo shaft, with the gears meshed.
 6. Tighten the horn's centre screw and the M2 screws. The slotted holes allow a small adjustment.
 
-## 6. Test, then fit the blade
+## 6. Connect the PTFE tubes and the PSF sensor
+
+```text
+MMU lanes → combiner + switch → cutter → PSF sensor → extruder and hotend
+```
+
+1. Connect the lanes to the six inputs of the combiner.
+2. Connect a PTFE tube to the rotor outlet.
+3. If you use EMU's [PSF sensor](<https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor>), fit it on this tube, **after the cutter** and before the toolhead. Do not put it between the lanes and the combiner.
+4. Leave enough slack in the tube, and don't clamp the tube or the sensor close to the rotor. The outlet moves with the rotor at every cut.
+
+## 7. Test, then fit the blade
 
 1. Without the blade, move the servo slowly between closed and open. Nothing should rub or stall.
 2. Check that filament passes straight through when closed, and has at least 30 mm of free space below when open.

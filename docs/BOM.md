@@ -50,6 +50,7 @@ Not shown in the exploded views:
 |---|---|---|
 | M2 self-tapping screw, length to suit the switch | 2 | Switch (Ø1.9 mm holes) |
 | ECAS04 push-fit fitting | 7 | 6 inputs and 1 on the rotor (Ø8.35 mm bores) |
+| EMU [PSF sensor](<https://github.com/DW-Tas/EMU/tree/main/STL/Tension-compression-sensor>) (optional) | 1 | Sync feedback; goes after the cutter |
 | PTFE tube, 4 mm outside diameter | as needed | Lanes and toolhead |
 | Screw for a Ø4.5 mm hole, head up to Ø8.5 mm | 4 | Wall plate; choose the type and any plug for your surface |
 | Servo power supply | 1 | See [Wiring and setup](SETUP.md) |
