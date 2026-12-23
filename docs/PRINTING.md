@@ -9,17 +9,19 @@ The STL files are in millimetres and already in print orientation.
 | Rotor | Blade face on the bed | Gives the blade a flat seat |
 | Servo gear | Flat face on the bed | Prints without tilting |
 
-## Suggested starting settings
+## Material and settings
 
-These are general suggestions, not tested values for this design.
+The author's unit is printed in **PLA** and works well. Use any material you like, and choose settings that make the parts solid: the frame, rotor and gear take the cutting force.
+
+These are suggestions for strong parts, not the author's exact settings:
 
 | | |
 |---|---|
-| Material | ASA or ABS in a heated chamber, PETG elsewhere |
+| Material | PLA. If the cutter sits inside a hot enclosure, use ASA or ABS, because PLA softens with heat |
 | Nozzle | 0.4 mm |
 | Layer height | 0.2 mm; 0.12–0.16 mm for the rotor and gear |
-| Walls | 4 or more |
-| Infill | 40 % or more |
+| Walls | 5 or more |
+| Infill | 40 % or more; 100 % for the rotor and gear |
 
 ## Check in the slicer
 
