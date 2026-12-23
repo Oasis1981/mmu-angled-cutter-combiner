@@ -21,6 +21,7 @@ The blade, rotor and gears all turn on an axis tilted by 15°. The filament is c
 | [Assembly](docs/ASSEMBLY.md) | Step-by-step build |
 | [Wiring and setup](docs/SETUP.md) | Servo, switch, Happy Hare macro and calibration |
 | [`stl/`](stl) | The four printed parts, in print orientation |
+| [`cad/`](cad) | Editable CAD: STEP files and a Fusion archive |
 | [`config/`](config) | Klipper / Happy Hare macro |
 | [`animation/`](animation) | Interactive 3D animation |
 
