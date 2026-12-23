@@ -27,7 +27,7 @@ The numbers in the tables match the exploded views below.
 
 | # | Part | Qty | Used for |
 |---|---|---|---|
-| 5 | DS3218 servo, 180° version | 1 | Drives the rotor |
+| 5 | DS3218 servo, 180° version ([manufacturer datasheet, PDF](https://www.dsservo.com/d_file/DS3218%20datasheet.pdf)) | 1 | Drives the rotor |
 | 6 | Round metal servo horn, Ø20.65 mm, 2.13 mm thick | 1 | Carries the servo gear |
 | 7 | X-Acto #11 blade | 1 | Cutting |
 | 8 | M2×5 screw | 1 | Blade |
