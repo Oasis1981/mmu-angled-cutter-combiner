@@ -30,17 +30,17 @@ Do this **without the blade** first.
 
 1. **Switch.** Run `QUERY_ENDSTOPS` with and without filament. `mmu_gate` should read `TRIGGERED` with filament and `open` without it.
 2. **Closed angle.** Start with `SET_SERVO SERVO=combiner_servo ANGLE=0`. The rotor outlet must line up with the combiner.
-3. **Open angle.** Increase the angle in small steps. The CAD model needs 110° of travel. If the rotor turns the wrong way, swap the direction by using a high closed angle and a lower open angle.
-4. **Feed length.** The macro feeds 20 mm. The blade is about 12 mm below the switch, so about 8 mm is cut off. To remove more of the tip, feed more: 32 mm cuts off about 20 mm. Check that the longer piece has room to drop.
+3. **Open angle.** Increase the angle in small steps. The macro starts at 100°, the value used on the author's printer; the CAD model shows 110°. If the rotor turns the wrong way, swap the direction by using a high closed angle and a lower open angle.
+4. **Feed length.** The macro feeds 30 mm. The blade is about 12 mm below the switch, so about 18 mm is cut off. Feed less to waste less, or more to remove a longer tip.
 5. **Search distance.** `bowden_search_mm` must be longer than the path from the extruder to the combiner.
 
-Then load filament up to the toolhead, but not into the extruder, and run `TEST_COMBINER_CUT`. Repeat with the blade fitted, keeping your hands clear.
+Then load filament up to the toolhead, but not into the extruder, and run `TEST_RETRACT_COMBINER`. Repeat with the blade fitted, keeping your hands clear.
 
 ## If something goes wrong
 
 | Problem | Check |
 |---|---|
-| "Filament did not clear the combiner switch" | The magnet moves freely, the switch is wired correctly, and `bowden_search_mm` is long enough |
+| "Filament did not reach the combiner" | The magnet moves freely, the switch is wired correctly, and `bowden_search_mm` is long enough |
 | Filament bends instead of being cut | The blade is sharp and flat on its seat, the servo reaches its closed angle, and its supply doesn't sag |
 | Filament catches on the way back | The closed angle lines up and the cut end is clean |
 | Filament jams before reaching the cutter | Tip forming, because this happens before the cut |

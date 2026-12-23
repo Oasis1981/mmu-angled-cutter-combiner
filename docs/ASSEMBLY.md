@@ -2,7 +2,7 @@
 
 > **Careful: the blade is very sharp, and the servo is strong enough to injure you.** Fit the blade last, and disconnect the servo power whenever your fingers are near the rotor.
 
-This order comes from the CAD model and has not been confirmed on a real build. Numbers in brackets refer to the [bill of materials](BOM.md).
+This order was worked out from the CAD model, so adapt it if another order suits you better. Numbers in brackets refer to the [bill of materials](BOM.md).
 
 ## 1. Prepare the printed parts
 
@@ -47,6 +47,6 @@ Fix the plate to the wall or panel now, before fitting the servo. The combiner s
 ## 6. Test, then fit the blade
 
 1. Without the blade, move the servo slowly between closed and open. Nothing should rub or stall.
-2. Check that filament passes straight through when closed, and has 20 mm of free space below when open.
+2. Check that filament passes straight through when closed, and has at least 30 mm of free space below when open.
 3. Disconnect the servo power. Fit the blade [7] flat on its seat with the M2×5 screw [8].
 4. Turn the rotor through its travel again. The blade must not touch the guide.

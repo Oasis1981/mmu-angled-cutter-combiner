@@ -4,9 +4,9 @@ A 6-to-1 filament combiner for multi-material units (MMUs), with a filament swit
 
 The cutter is a modified [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter). The combiner was redrawn for this project, inspired by the one in [EMU](https://github.com/DW-Tas/EMU). See [Credits](#credits).
 
-The blade, rotor and gears all turn on an axis tilted by 15°. The blade is meant to cut the filament at an angle, leaving a pointed end that feeds back through the combiner more easily.
+The blade, rotor and gears all turn on an axis tilted by 15°. The filament is cut at an angle, leaving a pointed end that feeds back through the combiner more easily.
 
-> **Status: prototype.** The motion and clearances were checked in CAD. This version has not been validated on the bench: print fit, strength and cut quality are still to be tested.
+> **Status: working.** The cutter and the macro have been built and tested on the author's printer, a Voron Trident with an EMU MMU and Happy Hare.
 
 ![Section view](images/section.jpg)
 
@@ -29,7 +29,7 @@ The blade, rotor and gears all turn on an axis tilted by 15°. The blade is mean
 1. **Retract to the lane.** The whole filament leaves the toolhead and comes up through the rotor.
 2. **Stop on the switch.** When the tip clears the switch in the combiner, the filament stops.
 3. **The servo rotates.** The rotor opens and moves the PTFE tube to the toolhead out of the way.
-4. **The filament goes out 20 mm,** past the blade and into free space.
+4. **The filament goes out 20–30 mm,** past the blade and into free space.
 5. **The servo rotates back and cuts.** The offcut drops, and the PTFE tube lines up with the combiner again.
 6. **The filament goes back to its lane,** freshly cut.
 
@@ -41,7 +41,7 @@ The blade, rotor and gears all turn on an axis tilted by 15°. The blade is mean
 
 - **Simpler toolhead.** There is no blade, lever or cutting zone on the toolhead.
 - **No long tube to purge.** The filament is cut only after it has left the hotend, so only the melt zone needs purging.
-- **Little waste.** Each swap also drops a short offcut, about 8 mm with a 20 mm feed.
+- **Little waste.** Each swap also drops a short offcut, about 8 mm with a 20 mm feed or 18 mm with a 30 mm feed.
 
 The trade-off: the filament leaves the hotend uncut, so **you still need good tip forming.** A bad tip can jam in the heatbreak or extruder before it reaches the cutter.
 
@@ -53,8 +53,8 @@ The trade-off: the filament leaves the hotend uncut, so **you still need good ti
 | Inputs | 6 (5 tilted by about 17°, 1 straight in the centre) |
 | Tilt of the cutting plane | 15° |
 | Gear teeth (servo : rotor) | 26 : 60 |
-| Servo travel | 110° |
-| Rotor travel | 47.67° |
+| Servo travel (CAD) | 110° |
+| Rotor travel (CAD) | 47.67° |
 | Blade-to-guide clearance | 0.15 mm per side |
 | Switch to blade | about 12 mm |
 | Wall plate | 73 × 73 × 4 mm, holes on a 59 × 59 mm square |
@@ -63,10 +63,10 @@ The trade-off: the filament leaves the hotend uncut, so **you still need good ti
 
 Download the repository and open `animation/index.html` in a browser. You can pause it, slow it down and rotate the model. It needs internet access to load the three.js library.
 
-## Known limits
+## Good to know
 
-- An earlier version, with only the blade tilted, bent the filament instead of cutting it cleanly. This version tilts the whole mechanism and guides the filament close to the blade. Whether that solves the problem still has to be proven.
-- The macro is adapted from one used with an earlier cutter. The values for this version are starting points.
+- The macro uses the values running on the author's printer: 30 mm feed and 100° servo angle. The video and animation show the CAD values: 20 mm and 110°.
+- The servo angles depend on how the horn is fitted, so calibrate them on your own build.
 
 ## Credits
 
