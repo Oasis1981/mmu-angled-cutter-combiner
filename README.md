@@ -1,66 +1,77 @@
 # MMU angled cutter combiner
 
-A 6-to-1 filament combiner for MMUs with a filament switch and a servo-driven cutter in one unit. It sits between the MMU and the toolhead, so the toolhead needs no cutter.
+A 6-to-1 filament combiner for multi-material units (MMUs), with a filament switch and a servo-driven cutter built in. It sits between the MMU and the toolhead, so the toolhead needs no cutter.
 
-The blade, rotor and gears turn on an axis tilted 15°, so the filament is cut at an angle and gets a pointed end that feeds back more easily.
+The blade, rotor and gears all turn on an axis tilted by 15°. The blade is meant to cut the filament at an angle, leaving a pointed end that feeds back through the combiner more easily.
 
-> **Status: prototype.** The motion has been checked in CAD. The cut has not been validated on the bench yet.
+> **Status: prototype.** The motion and clearances were checked in CAD. This version has not been validated on the bench: print fit, strength and cut quality are still to be tested.
 
 ![Section view](images/section.jpg)
 
-[Watch the video (3 views, 64 s)](video/cutter-3-views.mp4)
+[Watch the video (section, cut and outside views, 64 s)](video/cutter-3-views.mp4)
+
+## Contents
+
+| | |
+|---|---|
+| [Bill of materials](docs/BOM.md) | Printed parts, hardware and exploded view |
+| [Printing](docs/PRINTING.md) | Orientation and what to check in the slicer |
+| [Assembly](docs/ASSEMBLY.md) | Step-by-step build |
+| [Wiring and setup](docs/SETUP.md) | Servo, switch, Happy Hare macro and calibration |
+| [`stl/`](stl) | The four printed parts, in print orientation |
+| [`config/`](config) | Klipper / Happy Hare macro |
+| [`animation/`](animation) | Interactive 3D animation |
 
 ## How it works
 
 1. **Retract to the lane.** The whole filament leaves the toolhead and comes up through the rotor.
-2. **Stop on the switch.** The tip clears the magnet in the combiner and the filament stops.
-3. **The servo rotates.** The rotor opens and moves the PTFE tube aside.
-4. **The filament goes out 20 mm,** past the blade level into free space.
-5. **The servo rotates back and cuts.** The piece drops and the PTFE lines up with the combiner again.
-6. **The filament goes back to its lane** with a clean, angled end.
+2. **Stop on the switch.** When the tip clears the switch in the combiner, the filament stops.
+3. **The servo rotates.** The rotor opens and moves the PTFE tube to the toolhead out of the way.
+4. **The filament goes out 20 mm,** past the blade and into free space.
+5. **The servo rotates back and cuts.** The offcut drops, and the PTFE tube lines up with the combiner again.
+6. **The filament goes back to its lane,** freshly cut.
 
 | Cut view | Outside view |
 |---|---|
 | ![Cut view](images/cut.jpg) | ![Outside view](images/outside.jpg) |
 
-### Good to know
+## Why cut here?
 
-- The filament is cut only after it has left the hotend. There is no long tube to purge, but you still need a decent tip so it leaves the hotend without clogging.
-- In the model the switch sits about 12 mm above the blade, so a 20 mm feed cuts off about 8 mm.
+- **Simpler toolhead.** There is no blade, lever or cutting zone on the toolhead.
+- **No long tube to purge.** The filament is cut only after it has left the hotend, so only the melt zone needs purging.
+- **Little waste.** Each swap also drops a short offcut, about 8 mm with a 20 mm feed.
+
+The trade-off: the filament leaves the hotend uncut, so **you still need good tip forming.** A bad tip can jam in the heatbreak or extruder before it reaches the cutter.
 
 ## Main dimensions
 
 | | |
 |---|---|
-| Inputs | 6 (5 tilted, 1 straight in the centre) |
-| Cut angle | 15° |
-| Rotor travel | 47.67° |
+| Filament | 1.75 mm |
+| Inputs | 6 (5 tilted by about 17°, 1 straight in the centre) |
+| Tilt of the cutting plane | 15° |
+| Gear teeth (servo : rotor) | 26 : 60 |
 | Servo travel | 110° |
-| Gear ratio | 26:60 |
-
-## Parts
-
-Printed, in `stl/` (exported in the assembly position: orient them before printing):
-
-- `combiner.stl`
-- `frame.stl` (wall plate, cutting guide, rotor fork and servo cradle)
-- `rotor.stl`
-- `servo_gear.stl`
-
-Hardware:
-
-- DS3218 servo (180°) with its round metal horn, 4 × M2x12
-- X-Acto #11 blade, 1 × M2x5
-- Omron D2F-L microswitch, 2 × M2 screws
-- Magnet, 6 × 3 mm
-- M3x30 screw as rotor pivot
-- M3 screws and heat-set inserts for the frame, combiner and servo
-- ECAS04 fittings for 4 mm PTFE
+| Rotor travel | 47.67° |
+| Blade-to-guide clearance | 0.15 mm per side |
+| Switch to blade | about 12 mm |
+| Wall plate | 73 × 73 × 4 mm, holes on a 59 × 59 mm square |
 
 ## 3D animation
 
-Open `animation/index.html` in a browser (it needs internet for the three.js library). You can pause it, slow it down and rotate the model.
+Download the repository and open `animation/index.html` in a browser. You can pause it, slow it down and rotate the model. It needs internet access to load the three.js library.
+
+## Known limits
+
+- An earlier version, with only the blade tilted, bent the filament instead of cutting it cleanly. This version tilts the whole mechanism and guides the filament close to the blade. Whether that solves the problem still has to be proven.
+- The macro is adapted from one used with an earlier cutter. The values for this version are starting points.
 
 ## Credits
 
 This design started from an existing combiner with a filament cutter, "Combiner-8x-Sensor-FilamentCutter", and its switch layout comes from the "Hub-6" design. Authors, links and licences: **to be completed before publishing**.
+
+The servo and switch shown in the animation are third-party reference models and are not included as printable parts.
+
+## Licence
+
+**To be decided** once the licences of the designs above are known.

@@ -1,0 +1,25 @@
+Ref,Part,Qty,Notes
+1,Combiner (printed),1,stl/combiner.stl
+2,Frame (printed),1,stl/frame.stl
+3,Rotor (printed),1,stl/rotor.stl
+4,Servo gear 26T (printed),1,stl/servo_gear.stl
+5,DS3218 servo 180 deg,1,50 x 10 mm mounting pattern
+6,Round metal servo horn,1,20.65 mm diameter x 2.13 mm
+7,X-Acto #11 blade,1,
+8,M2x5 screw,1,Blade
+9,Omron D2F-L microswitch,1,With lever
+10,Disc magnet 6 x 3 mm,1,
+11,M3x30 screw,1,Rotor pivot
+12+15,M3 washer 0.5 mm max 6 mm OD,8,4 for the pivot and 4 for the servo
+13,M3 lock nut,1,Rotor pivot
+14,M3x10 screw,4,Servo
+16,M3 heat-set insert for 4.6 mm hole,6,4 for the servo and 2 for the combiner
+17,M3x12 screw,2,Combiner to frame
+18,M2x12 screw,4,Gear to horn
+19,M2 washer,4,Gear to horn
+20,M2 nut,4,Gear to horn
+-,M2 self-tapping screw,2,Switch; length to suit
+-,ECAS04 push-fit fitting,7,6 inputs and 1 on the rotor
+-,PTFE tube 4 mm OD,as needed,
+-,Screw for 4.5 mm hole,4,Wall plate
+-,Servo power supply,1,Rated for the servo's stall current
