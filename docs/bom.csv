@@ -3,7 +3,7 @@ Ref,Part,Qty,Notes
 2,Frame (printed),1,stl/frame.stl
 3,Rotor (printed),1,stl/rotor.stl
 4,Servo gear 26T (printed),1,stl/servo_gear.stl
-5,DS3225 servo 25 kg.cm 180 deg,1,About 50 x 10 mm mounting pattern
+5,DS3225 servo 25 kg.cm 180 deg,1,About 50 x 10 mm mounting pattern; https://it.aliexpress.com/item/1005006896206485.html option DS3225-180
 6,Round metal servo horn,1,20.65 mm diameter x 2.13 mm
 7,X-Acto #11 blade,1,
 8,M2x5 screw,1,Blade
