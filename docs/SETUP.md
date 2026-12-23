@@ -11,7 +11,7 @@
 **Servo**
 
 - Give the servo its own supply, such as a step-down converter from 24 V. On an earlier build, sharing the 5 V rail with the MMU board caused voltage drops and crashed the board.
-- Choose a voltage and current that match your servo's datasheet, including its stall current.
+- The DS3225 is rated for 4.8–6.8 V and draws up to 2.3 A when stalled, so use a supply that can deliver at least 3 A. If you use another servo, check its datasheet.
 - Connect the supply ground to the ground of the control board.
 - Connect the signal wire to a free PWM-capable pin.
 

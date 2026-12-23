@@ -27,7 +27,7 @@ The numbers in the tables match the exploded views below.
 
 | # | Part | Qty | Used for |
 |---|---|---|---|
-| 5 | DS3218 servo, 180° version ([manufacturer datasheet, PDF](https://www.dsservo.com/d_file/DS3218%20datasheet.pdf)) | 1 | Drives the rotor |
+| 5 | DS3225 servo, 25 kg·cm, 180° version ([manufacturer datasheet, PDF](https://www.dsservo.com/d_file/DS3225%20datasheet.pdf)) | 1 | Drives the rotor |
 | 6 | Round metal servo horn, Ø20.65 mm, 2.13 mm thick | 1 | Carries the servo gear |
 | 7 | X-Acto #11 blade | 1 | Cutting |
 | 8 | M2×5 screw | 1 | Blade |
@@ -57,4 +57,4 @@ Not shown in the exploded views:
 
 A list for spreadsheets is in [`bom.csv`](bom.csv).
 
-> **Check before ordering:** the insert pockets are about 5 mm deep, so measure your inserts first. Servos sold as DS3218 can differ between makers. This frame expects mounting holes on a 50 × 10 mm pattern.
+> **Check before ordering:** the insert pockets are about 5 mm deep, so measure your inserts first. The 20 kg·cm [DS3218](https://www.dsservo.com/d_file/DS3218%20datasheet.pdf) has the same dimensions, so it should also fit, but with less torque. Servos sold under these names can differ between makers: the frame needs mounting holes on a pattern of about 50 × 10 mm.
