@@ -37,6 +37,17 @@ The blade, rotor and gears all turn on an axis tilted by 15°. The filament is c
 |---|---|
 | ![Cut view](images/cut.jpg) | ![Outside view](images/outside.jpg) |
 
+## Firmware requirements
+
+The cutter macro needs **[Klipper](https://github.com/Klipper3d/klipper) (or Kalico) and [Happy Hare](https://github.com/moggieuk/Happy-Hare) v3**, the MMU software that drives the lanes and calls the macro. It will not work on its own.
+
+Two settings turn it on:
+
+1. Include the macro file in `printer.cfg`, after the Happy Hare files.
+2. Set `gcode_unload_sequence: 1` in Happy Hare's `mmu_parameters.cfg`. With the default value, 0, Happy Hare ignores the macro and nothing is cut.
+
+The full steps are in [Wiring and setup](docs/SETUP.md).
+
 ## Why cut here?
 
 - **Simpler toolhead.** There is no blade, lever or cutting zone on the toolhead.

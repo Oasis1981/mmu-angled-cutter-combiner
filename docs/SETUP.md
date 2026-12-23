@@ -1,6 +1,10 @@
 # Wiring and setup
 
-The example uses Klipper with [Happy Hare](https://github.com/moggieuk/Happy-Hare) v3. Names and options can change between versions, so compare it with your own configuration first.
+## Requirements
+
+- A working MMU with **[Happy Hare](https://github.com/moggieuk/Happy-Hare) v3** on Klipper or Kalico. The macro relies on Happy Hare commands and does not work without it.
+- Tested with Happy Hare v3.4.2. Later major versions, such as v4, may use different names and settings.
+- A free servo output and a free endstop input.
 
 ## Wiring
 
@@ -14,15 +18,44 @@ The example uses Klipper with [Happy Hare](https://github.com/moggieuk/Happy-Har
 **Switch**
 
 - Connect the D2F-L's common (COM) and normally open (NO) contacts to the endstop input. The circuit is then closed when filament is present.
-- In Happy Hare, use it as the shared gate sensor (`mmu_gate`).
+- In Happy Hare this switch is the shared gate sensor, called `mmu_gate`. Its pin goes in `gate_switch_pin` (see below).
 
 ## Configuration
 
-1. Copy [`config/mmu_combiner_cutter.cfg`](../config/mmu_combiner_cutter.cfg) to your printer and include it in `printer.cfg`.
-2. Set the servo pin.
-3. In `mmu_parameters.cfg`, set `gcode_unload_sequence: 1`.
-4. Make sure no other file defines `_MMU_UNLOAD_SEQUENCE` with your own changes, because one would override the other.
-5. Restart Klipper.
+All paths are relative to your Klipper configuration folder.
+
+**1. Copy the macro**
+
+Copy [`config/mmu_combiner_cutter.cfg`](../config/mmu_combiner_cutter.cfg) to `mmu/mmu_combiner_cutter.cfg`, and replace `CHANGE_ME` with your servo pin.
+
+**2. Include it in `printer.cfg`**
+
+Put it **after** the Happy Hare files, so that this version of `_MMU_UNLOAD_SEQUENCE` replaces the default one:
+
+```ini
+[include mmu/base/*.cfg]
+[include mmu/mmu_combiner_cutter.cfg]
+```
+
+**3. Set the combiner switch in `mmu/base/mmu_hardware.cfg`**
+
+```ini
+gate_switch_pin: ^PG14      # example: use your own pin
+```
+
+**4. Tell Happy Hare to use the macro, in `mmu/base/mmu_parameters.cfg`**
+
+```ini
+gcode_unload_sequence: 1    # 0 = Happy Hare ignores the macro
+```
+
+Leave `gcode_load_sequence: 0`, because loading is unchanged.
+
+**5. Restart Klipper**
+
+From now on, Happy Hare runs the cut on every normal unload and tool change.
+
+> On the author's printer, each lane also has its own sensor and parks on it (`gate_homing_endstop: mmu_gear`), while `mmu_gate` is only used to stop the filament at the cutter. If your lanes have no sensors of their own, check how your MMU parks the filament before using the macro.
 
 ## Calibration
 
@@ -40,6 +73,7 @@ Then load filament up to the toolhead, but not into the extruder, and run `TEST_
 
 | Problem | Check |
 |---|---|
+| Filament unloads but nothing is cut | `gcode_unload_sequence` is 1, and the macro file is included after the Happy Hare files |
 | "Filament did not reach the combiner" | The magnet moves freely, the switch is wired correctly, and `bowden_search_mm` is long enough |
 | Filament bends instead of being cut | The blade is sharp and flat on its seat, the servo reaches its closed angle, and its supply doesn't sag |
 | Filament catches on the way back | The closed angle lines up and the cut end is clean |
