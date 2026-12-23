@@ -68,10 +68,19 @@ Download the repository and open `animation/index.html` in a browser. You can pa
 
 ## Credits
 
-This design started from an existing combiner with a filament cutter, "Combiner-8x-Sensor-FilamentCutter", and its switch layout comes from the "Hub-6" design. Authors, links and licences: **to be completed before publishing**.
+This project is based on the **8-to-1 combiner with sensor** from [EMU](https://github.com/DW-Tas/EMU), by DW-Tas, igiannakas and contributors, licensed under CC BY-NC-SA 4.0.
 
-The servo and switch shown in the animation are third-party reference models and are not included as printable parts.
+Changes made in this project:
+
+- Combiner redesigned with 6 inputs instead of 8
+- Filament sensor changed to a D2F-L microswitch pressed by a magnet
+- Servo-driven cutter added, with the blade, rotor and gears on an axis tilted by 15°
+- New frame with a wall plate, rotor fork and servo cradle
+
+This is an independent project. It is not an official part of EMU and is not endorsed by its authors.
+
+The servo and switch shown in the animation and exploded view are third-party reference models. They are not included as printable parts and are not covered by this project's licence.
 
 ## Licence
 
-**To be decided** once the licences of the designs above are known.
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same licence as EMU. You may share and adapt this work if you give credit, do not use it commercially, and keep the same licence. See [LICENSE](LICENSE).
