@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Angled cutter in motion</title>
+<meta name="claude:search" content="Interactive 3D animation of a filament cutter with combiner, switch, servo and bladed rotor. Watch the six-step sequence, pause it, scrub it and rotate the model. Section view, teal rotor, orange filament. MMU filament cutting simulation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700&family=Archivo:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#111,#f3f3f3);--mute:light-dark(#5a5a5a,#a9a9a9);--line:light-dark(#d9d9d9,#333);--stage:light-dark(#ececea,#1a1a1c);--red:light-dark(#0b6f8f,#4fc3e3);--fil:light-dark(#c24a00,#ff8a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 350px}
+#stage{position:relative;background:var(--stage);overflow:hidden;height:100%}
+canvas{display:block;touch-action:none}
+.tag{position:absolute;left:0;top:0;font-size:13px;font-weight:600;padding:1px 7px;background:var(--bg);color:var(--ink);border-radius:3px;pointer-events:none;white-space:nowrap}
+#views{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+aside{display:flex;flex-direction:column;gap:14px;padding:20px 18px;overflow:auto;height:100%}
+h1{font-stretch:112%;font-weight:700;font-size:26px;line-height:1.05;margin:0}
+ol{list-style:none;margin:0;padding:0}
+ol button{width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 8px;background:none;display:block;font-weight:400;color:var(--mute)}
+ol button b{display:block;color:var(--ink);font-weight:600}
+ol button[aria-current=step]{background:var(--ink);color:var(--bg)}
+ol button[aria-current=step] b{color:var(--bg)}
+button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:0 14px;cursor:pointer;font-weight:600}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--fil);outline-offset:2px}
+.ctl{display:flex;gap:8px;align-items:center}
+#play{background:var(--red);color:light-dark(#fff,#111);border:0;min-width:92px}
+#seek{flex:1;height:44px;accent-color:var(--red)}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+dt{font-size:13px;color:var(--mute)}dd{margin:0;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+p{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:820px){body{display:block;height:auto}#stage{height:56vh}aside{height:auto;overflow:visible;padding:14px 16px 28px}h1{font-size:22px}}
+</style></head><body>
+<main id="stage"><div id="load" style="position:absolute;inset:0;display:grid;place-items:center">Loading the model…</div><div id="views"></div></main>
+<aside>
+<h1>How the cutter works</h1>
+<div class="ctl"><button id="play">Pause</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the sequence"><button id="slow" aria-pressed="false">Slow</button></div>
+<dl><div><dt>Switch</dt><dd id="sw"></dd></div><div><dt>Servo</dt><dd id="sv"></dd></div><div><dt>Filament tip</dt><dd id="tip"></dd></div></dl>
+<ol id="steps"></ol>
+<p>Geometry read from the Fusion design. Blade, rotor and gears turn on an axis tilted 15°, so the filament is cut at an angle. Tip height is measured from the cutting point: positive above, negative below. Drag to rotate, scroll or pinch to zoom.</p>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="mesh.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),V=(x,y,z)=>new THREE.Vector3(x,y,z),rad=Math.PI/180;
+const CUT=-1.2, STOP=11.5, FEED=20, OPEN=-47.67, CUTANG=-37, PIV=V(9.99,8.55,-13.792), SPIV=V(-26.32,-13,-3.28), AX=V(.19621779,.16877759,.96592583);
+// duration (s), title, text
+const S=[
+ [3.2,'Retract to the lane','The filament comes up from the toolhead and through the rotor.'],
+ [1.2,'Stop on the switch','The tip clears the magnet in the combiner and the filament stops.'],
+ [1.5,'The servo rotates','The rotor opens and moves the PTFE aside.'],
+ [2.0,'The filament goes out 20 mm','The tip moves down into free space, below the blade level.'],
+ [2.4,'The servo rotates back and cuts','The blade cuts the filament, the piece drops and the PTFE lines up again.'],
+ [2.8,'The filament goes back to the lane','The cut tip travels up through the combiner.']];
+const T0=S.map((s,i)=>S.slice(0,i).reduce((a,b)=>a+b[0],0)),END=T0[5]+S[5][0]+1;
+
+/* scene */
+const st=$('stage'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;st.prepend(R.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,1,2000);cam.up.set(0,0,1);
+sc.add(new THREE.HemisphereLight(0xffffff,0x8a8a8a,.85));
+const sun=new THREE.DirectionalLight(0xffffff,.55);cam.add(sun);sun.position.set(-60,80,60);sc.add(cam);
+// section plane: through the filament axis and the lane shown
+const N=V(-1,0,0),plane=new THREE.Plane(N.clone(),0.0);
+const mat=(c,o={})=>new THREE.MeshPhongMaterial({color:c,shininess:18,flatShading:false,...o});
+const M={top:mat(0xb9bab6),bottom:mat(0x9fa09c),servo:mat(0x3a3b3f),wheel:mat(0x77797e),rotor:mat(0x1899bd,{transparent:true,opacity:.38,depthWrite:false}),
+ rotorEcas:mat(0x55575c,{transparent:true,opacity:.55,depthWrite:false}),blade:mat(0xc3cad0,{shininess:60,side:THREE.DoubleSide}),ecas:mat(0x4a4c51),switch:mat(0x26272a),lever:mat(0xe0b400),ball:mat(0xf5f5f5),hw:mat(0x8b8e94,{transparent:true,opacity:.45,depthWrite:false})};
+const capM=new THREE.MeshBasicMaterial({color:0x7d7e7a,side:THREE.BackSide});
+const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)};
+const rotor=new THREE.Group(),wheel=new THREE.Group(),ball=new THREE.Group();
+rotor.position.copy(PIV);wheel.position.copy(SPIV);sc.add(rotor,wheel,ball);
+const clipped=[];
+for(const m of MESH){
+  const q=dec(m.v,Int16Array),g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(q,x=>x/100),3));
+  g.setIndex(new THREE.BufferAttribute(dec(m.i,Uint16Array),1));
+  const flat=g.toNonIndexed();flat.computeVertexNormals();
+  const k=m.g,o=new THREE.Mesh(flat,M[k]);
+  if(k==='rotor'||k==='rotorEcas'||k==='blade'){o.position.copy(PIV).negate();rotor.add(o);if(k!=='blade')o.renderOrder=3}
+  else if(k==='wheel'){o.position.copy(SPIV).negate();wheel.add(o)}
+  else if(k==='ball')ball.add(o); else sc.add(o);
+  if(k==='top'||k==='bottom'||k==='ecas'){clipped.push(M[k]);const c=new THREE.Mesh(flat,capM);c.userData.cap=1;sc.add(c)}
+}
+clipped.push(capM);
+
+/* filament path, from toolhead to lane */
+const path=new THREE.CatmullRomCurve3([V(0,0,-95),V(0,0,-60),V(0,0,-30),V(0,0,0),V(0,0,18),V(0,-1.4,23),V(0,-3.56,30),V(0,-6.01,38),V(0,-9.7,50),V(0,-12.8,60.3),V(0,-18.7,79.6),V(0,-34,129.8)]);
+const PN=900,P=path.getSpacedPoints(PN),LEN=path.getLength();
+const at=s=>{const f=Math.min(Math.max(s/LEN,0),1)*PN,i=Math.min(Math.floor(f),PN-1);return P[i].clone().lerp(P[i+1],f-i)};
+const s0=95; // path length at z=0 (straight part)
+const filM=mat(0xff6a00,{emissive:0x5a2000}),cutM=new THREE.MeshBasicMaterial({color:0xffb000,side:THREE.DoubleSide});
+const RS=14,tilt=(x,y)=>-.203*x-.175*y;
+function tube(n){const g=new THREE.BufferGeometry(),pos=new Float32Array((n+1)*RS*3),ix=[];
+  for(let i=0;i<n;i++)for(let j=0;j<RS;j++){const a=i*RS+j,b=i*RS+(j+1)%RS,c=a+RS,d=b+RS;ix.push(a,b,c,b,d,c)}
+  const cap=(o,f)=>{for(let j=1;j<RS-1;j++)f?ix.push(o,o+j+1,o+j):ix.push(o,o+j,o+j+1)};cap(0,1);cap(n*RS,0);
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(ix);const m=new THREE.Mesh(g,filM);m.frustumCulled=false;m.n=n;return m}
+function shape(m,a,b,cutLow,cutHigh){const p=m.geometry.attributes.position,q=V(0,0,1),u=V(),w=V();
+  for(let i=0;i<=m.n;i++){const s=a+(b-a)*i/m.n,c=at(s);q.copy(at(s+.4)).sub(at(s-.4)).normalize();
+    u.set(1,0,0).addScaledVector(q,-q.x).normalize();w.crossVectors(q,u);
+    for(let j=0;j<RS;j++){const t=j/RS*2*Math.PI,x=.875*Math.cos(t),y=.875*Math.sin(t);
+      const e=(i===0&&cutLow)||(i===m.n&&cutHigh)?tilt(x,y):0;
+      p.setXYZ(i*RS+j,c.x+u.x*x+w.x*y+q.x*e,c.y+u.y*x+w.y*y+q.y*e,c.z+u.z*x+w.z*y+q.z*e)}}
+  p.needsUpdate=true;m.geometry.computeVertexNormals()}
+const fil=tube(110),chip=tube(12);sc.add(fil,chip);
+shape(chip,s0+STOP-FEED,s0+CUT,false,true);
+
+/* PTFE */
+const pt=mat(0xffffff,{transparent:true,opacity:.42,depthWrite:false});
+const lanePT=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(V(0,-10.6,53),V(0,-34,129.8)),1,2,20),pt);lanePT.renderOrder=2;sc.add(lanePT);
+const lowPT=new THREE.Mesh(new THREE.BufferGeometry(),pt);lowPT.renderOrder=2;sc.add(lowPT);
+let lastA=null;
+
+/* labels */
+const L=[['Lane',()=>V(0,-15.8,70)],['Combiner',()=>V(0,14,44)],['Switch',()=>V(0,-13,9)],['Blade',()=>rotor.localToWorld(V(3-PIV.x,-9-PIV.y,-1-PIV.z))],['PTFE to toolhead',()=>exit().add(V(0,0,-22))],['Servo',()=>V(-24,-26,-30)]]
+ .map(([t,f])=>{const e=document.createElement('span');e.className='tag';e.textContent=t;st.append(e);return{e,f}});
+const exit=()=>rotor.localToWorld(V(-PIV.x,-PIV.y,-9-PIV.z));
+
+/* pose over time */
+const ease=x=>{x=Math.min(Math.max(x,0),1);return x*x*(3-2*x)};
+const CUTF=(()=>{let a=0,b=1;for(let i=0;i<40;i++){const m=(a+b)/2;OPEN*(1-ease(m))<CUTANG?a=m:b=m}return a})();
+function pose(t){let i=S.length-1;while(t<T0[i])i--;const f=Math.min((t-T0[i])/S[i][0],1);
+  const o={i,tip:STOP,a:0,cut:false,drop:-1};
+  if(i===0)o.tip=-78+(STOP+78)*ease(f);
+  if(i===2)o.a=OPEN*ease(f);
+  if(i===3){o.a=OPEN;o.tip=STOP-FEED*ease(f)}
+  if(i===4){const g=Math.min(f/.8,1);o.a=OPEN*(1-ease(g));o.cut=g>=CUTF;o.tip=o.cut?CUT:STOP-FEED;if(o.cut)o.drop=(f-CUTF*.8)*S[4][0]}
+  if(i===5){o.cut=true;o.tip=CUT+(LEN-s0-CUT-40)*ease(f);o.drop=(f+1-CUTF*.8)*S[4][0]}
+  return o}
+let cur=-1;
+function apply(t){const o=pose(t);
+  rotor.quaternion.setFromAxisAngle(AX,o.a*rad);wheel.quaternion.setFromAxisAngle(AX,-o.a*60/26*rad);
+  shape(fil,s0+o.tip,LEN-.5,o.cut,false);
+  chip.visible=o.cut&&o.drop<.9;if(chip.visible){const d=o.drop;chip.position.set(1.5*d,1*d,-160*d*d);chip.rotation.x=0}
+  const inSw=o.tip<10.4;ball.position.set(0,inSw?0:.7,0);M.lever.color.set(inSw?0xe0b400:0x18a558);
+  if(o.a!==lastA){lastA=o.a;rotor.updateMatrixWorld();const e=exit();lowPT.geometry.dispose();
+    lowPT.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([e,e.clone().add(V(0,0,-16).applyQuaternion(rotor.quaternion)),V(e.x*.5,e.y*.5,-52),V(0,0,-95)]),40,2,18)}
+  $('sw').textContent=inSw?'Filament':'Clear';$('sv').textContent=Math.round(-o.a*60/26)+'°';
+  const z=o.tip-CUT;$('tip').textContent=z>70?'in lane':z<-60?'to toolhead':(z>.05?'+':z<-.05?'−':'')+Math.abs(z).toFixed(0)+' mm';
+  if(o.i!==cur){cur=o.i;[...$('steps').querySelectorAll('button')].forEach((b,k)=>k===cur?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))}
+}
+
+/* views */
+const ctl=new THREE.OrbitControls(cam,R.domElement);
+const VW={Section:[V(205,38,40),V(0,3,14),1],Cut:[V(100,12,24),V(0,4,-4),1],Outside:[V(-215,170,75),V(-10,-6,4),0]};
+let goal=null;
+function view(n,snap){const v=VW[n];clipped.forEach(m=>{m.clippingPlanes=v[2]?[plane]:[];m.needsUpdate=true});capM.visible=!!v[2];
+  const k=cam.aspect<.95?1.25:1;goal=[v[1].clone().add(v[0].clone().sub(v[1]).multiplyScalar(k)),v[1]];
+  if(snap){cam.position.copy(goal[0]);ctl.target.copy(goal[1]);goal=null}
+  [...$('views').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))}
+$('views').innerHTML=Object.keys(VW).map(k=>`<button id="v-${k}">${k}</button>`).join('');
+$('views').onclick=e=>e.target.id&&e.target.id!=='views'&&view(e.target.textContent);
+ctl.addEventListener('start',()=>goal=null);
+
+/* controls */
+$('steps').innerHTML=S.map((s,i)=>`<li><button id="s${i}"><b>${s[1]}</b>${s[2]}</button></li>`).join('');
+let t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,sp=1,prev=0;
+const lab=()=>$('play').textContent=run?'Pause':'Play';lab();
+$('play').onclick=()=>{run=!run;lab()};
+$('slow').onclick=e=>{sp=sp===1?.35:1;e.target.setAttribute('aria-pressed',sp!==1)};
+$('seek').oninput=e=>{t=e.target.value/1000*END;run=false;lab()};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b){t=T0[+b.id.slice(1)]+.001;run=true;lab()}};
+function size(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(st);size();view('Section',true);
+function frame(n){const d=Math.min((n-prev)/1000,.1);prev=n;
+  if(run){t+=d*sp;if(t>END)t=0}
+  $('seek').value=t/END*1000;apply(Math.min(t,END));
+  if(goal){cam.position.lerp(goal[0],.12);ctl.target.lerp(goal[1],.12);if(cam.position.distanceTo(goal[0])<.3)goal=null}
+  ctl.update();R.render(sc,cam);
+  for(const l of L){const p=l.f().project(cam);l.e.style.transform=`translate(${(p.x+1)/2*st.clientWidth}px,${(1-p.y)/2*st.clientHeight}px) translate(-50%,-50%)`;l.e.style.visibility=Math.abs(p.x)>.92||Math.abs(p.y)>.96?'hidden':''}
+  requestAnimationFrame(frame)}
+window.demo={go:(x,v)=>{run=false;lab();t=x;if(v)view(v,true)},T0,S};
+$('load').remove();requestAnimationFrame(frame);
+}
+</script></body></html>
