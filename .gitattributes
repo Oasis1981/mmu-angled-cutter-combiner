@@ -5,3 +5,4 @@
 *.png binary
 *.step text eol=lf
 *.f3d binary
+*.gif binary

@@ -8,7 +8,7 @@ The blade, rotor and gears all turn on an axis tilted by 15°. The filament is c
 
 > **Status: working.** The cutter and the macro have been built and tested on the author's printer, a Voron Trident with an EMU MMU and Happy Hare.
 
-![Section view](images/section.jpg)
+![Animation: retract, stop on the switch, open, feed, cut and return](images/demo.gif)
 
 [Watch the video (section, cut and outside views, 64 s)](video/cutter-3-views.mp4)
 
